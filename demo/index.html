@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KJ Beauty Salon | St. George, UT</title>
+  <meta name="description" content="KJ Beauty Salon — St. George's neighborhood salon for color, cuts, and styling. Book online today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #F7FAF8; color: #1A2E22; font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Custom properties ── */
+    :root {
+      --cp: #4A8C5C;       /* primary — mid green    */
+      --ca: #2D5A3D;       /* accent  — forest green */
+      --cb: #F7FAF8;       /* bg      — warm white   */
+      --cs: #EDF3EF;       /* surface — light sage   */
+      --ct: #1A2E22;       /* text    — deep green   */
+      --cm: #607A6A;       /* muted   — slate green  */
+      --cd: #D3E3D9;       /* border                 */
+      --fh: 'Playfair Display', Georgia, serif;
+      --fb: 'Inter', system-ui, sans-serif;
+      --mw: 1180px;
+      --sp: 5rem 1.5rem;
+    }
+
+    /* ── Layout helpers ── */
+    .wrap { max-width: var(--mw); margin: 0 auto; padding: 0 1.5rem; }
+    .section { padding: var(--sp); }
+    .label { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cp); margin-bottom: .75rem; }
+    h1,h2,h3,h4 { font-family: var(--fh); line-height: 1.2; color: var(--ct); }
+    .title { font-size: clamp(1.75rem,4vw,2.75rem); margin-bottom: 1rem; }
+    .subtitle { font-size: 1.0625rem; color: var(--cm); max-width: 560px; }
+
+    /* ── Buttons ── */
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.75rem; border-radius: 2px; font-family: var(--fb); font-size: .875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; border: 2px solid transparent; transition: background .2s, color .2s, border-color .2s; }
+    .btn-primary { background: var(--ca); color: #fff; border-color: var(--ca); }
+    .btn-primary:hover { background: #56402e; border-color: #56402e; }
+    .btn-outline { background: transparent; color: var(--ca); border-color: var(--ca); }
+    .btn-outline:hover { background: var(--ca); color: #fff; }
+    .btn-light { background: #fff; color: var(--ca); border-color: #fff; }
+    .btn-light:hover { background: var(--cs); border-color: var(--cs); }
+
+    /* ── Header ── */
+    .hdr { position: sticky; top: 0; z-index: 100; background: var(--cb); border-bottom: 1px solid var(--cd); }
+    .hdr-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; max-width: var(--mw); margin: 0 auto; padding: 0 1.5rem; }
+    .logo { display: flex; align-items: center; }
+    .logo img { height: 48px; width: auto; }
+    .logo-fallback { font-family: var(--fh); font-size: 1.35rem; font-weight: 700; color: var(--ct); }
+    .nav { display: flex; align-items: center; gap: 2.25rem; }
+    .nav-link { font-size: .8125rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--cm); transition: color .15s; }
+    .nav-link:hover { color: var(--ct); }
+    .nav-cta { margin-left: .75rem; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--ct); border-radius: 2px; }
+    .mob-nav { display: none; flex-direction: column; background: var(--cb); border-top: 1px solid var(--cd); padding: 1rem 1.5rem 1.5rem; gap: 1rem; }
+    .mob-nav.open { display: flex; }
+    .mob-nav .nav-link { font-size: .9375rem; }
+
+    /* ── Hero ── */
+    .hero { background: var(--cs); padding: 6rem 1.5rem 5rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(74,140,92,.12) 0%, transparent 60%); pointer-events: none; }
+    .hero-inner { max-width: var(--mw); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .hero-content { position: relative; }
+    .hero-eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--cp); margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2.5rem,5.5vw,4rem); margin-bottom: 1.25rem; }
+    .hero-sub { font-size: 1.125rem; color: var(--cm); max-width: 440px; margin-bottom: 2.25rem; line-height: 1.7; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-img { border-radius: 4px; overflow: hidden; aspect-ratio: 4/5; }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── Value props ── */
+    .values { background: var(--cb); }
+    .values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2.5rem; margin-top: 3rem; }
+    .val-card { border-top: 2px solid var(--cp); padding-top: 1.75rem; }
+    .val-icon { font-size: 1.75rem; margin-bottom: 1rem; line-height: 1; }
+    .val-card h3 { font-size: 1.25rem; margin-bottom: .625rem; }
+    .val-card p { font-size: .9375rem; color: var(--cm); line-height: 1.7; }
+
+    /* ── Services ── */
+    .services { background: var(--cs); }
+    .services-hdr { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 1.25rem; }
+    .svc-card { background: var(--cb); border: 1px solid var(--cd); border-radius: 3px; padding: 1.75rem; transition: box-shadow .2s, transform .2s; }
+    .svc-card:hover { box-shadow: 0 4px 24px rgba(107,79,58,.1); transform: translateY(-2px); }
+    .svc-name { font-family: var(--fh); font-size: 1.125rem; margin-bottom: .5rem; }
+    .svc-desc { font-size: .875rem; color: var(--cm); line-height: 1.65; margin-bottom: 1rem; }
+    .svc-price { font-size: .8125rem; font-weight: 600; letter-spacing: .06em; color: var(--ca); text-transform: uppercase; }
+
+    /* ── Team ── */
+    .team { background: var(--cb); }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 2rem; margin-top: 3rem; }
+    .team-card { text-align: center; }
+    .team-photo { width: 100%; aspect-ratio: 3/4; border-radius: 3px; overflow: hidden; margin-bottom: 1.25rem; background: var(--cs); display: flex; align-items: center; justify-content: center; color: var(--cm); font-size: 3rem; }
+    .team-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .team-name { font-family: var(--fh); font-size: 1.25rem; margin-bottom: .25rem; }
+    .team-role { font-size: .8125rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--cp); margin-bottom: .75rem; }
+    .team-bio { font-size: .875rem; color: var(--cm); line-height: 1.65; margin-bottom: 1rem; }
+
+    /* ── Testimonials ── */
+    .reviews { background: var(--cs); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .review-card { background: var(--cb); border: 1px solid var(--cd); border-radius: 3px; padding: 2rem; }
+    .stars { color: var(--cp); font-size: 1rem; letter-spacing: .1em; margin-bottom: 1rem; }
+    .review-text { font-size: .9375rem; color: var(--ct); line-height: 1.75; font-style: italic; margin-bottom: 1.25rem; }
+    .review-author { font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--cm); }
+
+    /* ── Gallery ── */
+    .gallery { background: var(--cb); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .75rem; margin-top: 3rem; }
+    .gal-item { overflow: hidden; border-radius: 2px; background: var(--cs); }
+    .gal-item:first-child { grid-column: span 2; }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .gal-item:hover img { transform: scale(1.04); }
+    .gal-item-inner { width: 100%; aspect-ratio: 4/3; }
+
+    /* ── Booking CTA ── */
+    .cta-section { background: var(--ca); padding: var(--sp); text-align: center; }
+    .cta-section h2 { font-size: clamp(2rem,4vw,3rem); color: #fff; margin-bottom: 1rem; }
+    .cta-section p { font-size: 1.0625rem; color: rgba(255,255,255,.75); max-width: 480px; margin: 0 auto 2rem; line-height: 1.7; }
+    .cta-actions { display: flex; justify-content: center; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+    .cta-phone { color: rgba(255,255,255,.85); font-size: .9375rem; font-weight: 500; }
+
+    /* ── Footer ── */
+    footer { background: var(--ct); color: rgba(255,255,255,.7); padding: 3.5rem 1.5rem 2rem; }
+    .ft-inner { max-width: var(--mw); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; }
+    .ft-brand { font-family: var(--fh); font-size: 1.35rem; color: #fff; margin-bottom: .5rem; }
+    .ft-tagline { font-size: .875rem; line-height: 1.65; margin-bottom: 1.25rem; }
+    .ft-social { display: flex; gap: .875rem; }
+    .ft-social a { font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.5); transition: color .15s; }
+    .ft-social a:hover { color: var(--cp); }
+    .ft-col h4 { font-family: var(--fb); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff; margin-bottom: 1rem; }
+    .ft-col address { font-size: .875rem; line-height: 1.8; font-style: normal; }
+    .ft-col address a { color: inherit; }
+    .ft-col .hrs { font-size: .875rem; line-height: 1.8; white-space: pre-line; }
+    .ft-bottom { max-width: var(--mw); margin: 2.5rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.1); font-size: .8125rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-img { display: none; }
+      .values-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .ft-inner { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gal-item:first-child { grid-column: span 2; }
+    }
+    @media (max-width: 640px) {
+      :root { --sp: 3.5rem 1.25rem; }
+      .nav { display: none; }
+      .hamburger { display: flex; }
+      .ft-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gal-item:first-child { grid-column: span 1; }
+      .services-hdr { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    /* ─── Demo config ─── */
+    const config = {
+      slug: "kj-beauty",
+      vertical: "salon",
+      business_name: "KJ Beauty Salon",
+      tagline: "St. George's neighborhood salon for people who want great hair without the attitude.",
+      phone: "435-555-0192",
+      address: "123 Main St, St. George, UT 84770",
+      email: "hello@kjbeautysalon.com",
+      hours: "Tue–Fri  10am–7pm\nSaturday  9am–5pm\nSun–Mon  Closed",
+      booking_url: "#book",
+      instagram_handle: "kjbeautysalon",
+      logo_url: "./logo.png",
+      brand: { primary: "#4A8C5C", accent: "#2D5A3D" },
+      hero: {
+        headline: "Hair that moves with you.",
+        subheadline: "Color, cuts, and care in the heart of St. George. No jargon, no judgment — just great hair.",
+      },
+      services: [
+        { name: "Color", description: "Full color, balayage, highlights, and color correction by certified colorists.", price: "Starting at $85" },
+        { name: "Cuts", description: "Precision cuts for all hair types. We listen first, then cut — every time.", price: "Starting at $45" },
+        { name: "Blowout & Styling", description: "Special occasion or just because. Leave looking and feeling your best.", price: "Starting at $35" },
+        { name: "Treatments", description: "Deep conditioning, keratin, and bond-building treatments for healthier hair.", price: "Starting at $55" },
+        { name: "Extensions", description: "Tape-in and hand-tied extensions matched and installed for a seamless look.", price: "Consultation required" },
+        { name: "Brow Waxing", description: "Face and brow waxing to frame your look and finish the appointment right.", price: "Starting at $18" },
+      ],
+      team: [
+        { name: "Jordan M.", title: "Color Specialist", bio: "8 years behind the chair. Obsessed with lived-in color and helping clients find their version of low-maintenance." },
+        { name: "Casey R.", title: "Senior Stylist", bio: "Cut-focused with a soft spot for curly hair. If you've been told your hair is 'too hard to deal with,' come talk to Casey." },
+        { name: "Alex T.", title: "Stylist & Extensionist", bio: "Specializes in extensions and blowout-friendly cuts. Committed to making every client feel seen — and stunning." },
+      ],
+      testimonials: [
+        { author: "Megan L.", rating: 5, text: "I've been going here for two years and I would never go anywhere else. Jordan really listens and the results speak for themselves." },
+        { author: "Bri K.", rating: 5, text: "Casey fixed a cut I'd been living with for months. Prices are fair and the vibe is so relaxed. I left feeling like a different person." },
+        { author: "Toni S.", rating: 5, text: "As someone with curly hair I've had so many bad experiences. Not here. They actually know what they're doing." },
+      ],
+      gallery_urls: [
+        "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=600&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&auto=format&fit=crop&q=80",
+      ],
+      meta: {
+        title: "KJ Beauty Salon | St. George, UT",
+        description: "KJ Beauty Salon — color, cuts, and styling in St. George, UT. Book online today.",
+      },
+    };
+
+    /* ─── Header ─── */
+    function Header({ config }) {
+      const [open, setOpen] = useState(false);
+      return (
+        <header className="hdr">
+          <div className="hdr-inner">
+            <a href="#" className="logo" aria-label={config.business_name}>
+              {config.logo_url
+                ? <img src={config.logo_url} alt={config.business_name} />
+                : <span className="logo-fallback">{config.business_name}</span>
+              }
+            </a>
+            <nav className="nav">
+              <a href="#services" className="nav-link">Services</a>
+              <a href="#team" className="nav-link">Team</a>
+              <a href="#gallery" className="nav-link">Gallery</a>
+              <a href="#contact" className="nav-link">Contact</a>
+              <a href={config.booking_url} className="btn btn-primary nav-cta">Book Now</a>
+            </nav>
+            <button className="hamburger" aria-label="Toggle menu" onClick={() => setOpen(o => !o)}>
+              <span /><span /><span />
+            </button>
+          </div>
+          <nav className={`mob-nav${open ? ' open' : ''}`}>
+            <a href="#services" className="nav-link" onClick={() => setOpen(false)}>Services</a>
+            <a href="#team" className="nav-link" onClick={() => setOpen(false)}>Team</a>
+            <a href="#gallery" className="nav-link" onClick={() => setOpen(false)}>Gallery</a>
+            <a href="#contact" className="nav-link" onClick={() => setOpen(false)}>Contact</a>
+            <a href={config.booking_url} className="btn btn-primary" style={{alignSelf:'flex-start'}}>Book Now</a>
+          </nav>
+        </header>
+      );
+    }
+
+    /* ─── Hero ─── */
+    function Hero({ config }) {
+      return (
+        <section className="hero">
+          <div className="hero-inner">
+            <div className="hero-content">
+              <p className="hero-eyebrow">{config.address}</p>
+              <h1>{config.hero.headline}</h1>
+              <p className="hero-sub">{config.hero.subheadline}</p>
+              <div className="hero-actions">
+                <a href={config.booking_url} className="btn btn-primary">Book an Appointment</a>
+                <a href="#gallery" className="btn btn-outline">See Our Work</a>
+              </div>
+            </div>
+            <div className="hero-img">
+              <img src={config.gallery_urls[0]} alt={`${config.business_name} salon`} />
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Value Props ─── */
+    const DEFAULT_PROPS = [
+      { icon: '✦', title: 'Honest Consultations', body: "We tell you straight up what will and won't work for your hair. No upsells, no jargon — just real talk from people who care." },
+      { icon: '◈', title: 'Expertise You Can Feel', body: 'Our stylists bring years of education and practice to every appointment. We stay current so your results stay sharp.' },
+      { icon: '◇', title: 'No Judgment, Ever', body: 'Bring your inspiration photos, your weird questions, your hair history. This is a safe space to figure out what you actually want.' },
+    ];
+
+    function ValueProps({ config }) {
+      const props = config.value_props?.length ? config.value_props : DEFAULT_PROPS;
+      return (
+        <section className="section values" id="about">
+          <div className="wrap">
+            <p className="label">Why choose us</p>
+            <h2 className="title">Hair, done right.</h2>
+            <p className="subtitle">{config.tagline}</p>
+            <div className="values-grid">
+              {props.map(vp => (
+                <div key={vp.title} className="val-card">
+                  <div className="val-icon">{vp.icon}</div>
+                  <h3>{vp.title}</h3>
+                  <p>{vp.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Services ─── */
+    function Services({ config }) {
+      return (
+        <section className="section services" id="services">
+          <div className="wrap">
+            <div className="services-hdr">
+              <div>
+                <p className="label">What we offer</p>
+                <h2 className="title">Our Services</h2>
+              </div>
+              <a href={config.booking_url} className="btn btn-primary">Book Now</a>
+            </div>
+            <div className="services-grid">
+              {config.services.map(s => (
+                <div key={s.name} className="svc-card">
+                  <p className="svc-name">{s.name}</p>
+                  {s.description && <p className="svc-desc">{s.description}</p>}
+                  {s.price && <p className="svc-price">{s.price}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Team ─── */
+    function Team({ config }) {
+      return (
+        <section className="section team" id="team">
+          <div className="wrap">
+            <p className="label">The people behind the chair</p>
+            <h2 className="title">Meet Our Stylists</h2>
+            <p className="subtitle">Talented, trained, and genuinely excited to work on your hair.</p>
+            <div className="team-grid">
+              {config.team.map(m => (
+                <div key={m.name} className="team-card">
+                  <div className="team-photo">
+                    {m.photo_url
+                      ? <img src={m.photo_url} alt={m.name} />
+                      : <span>✦</span>
+                    }
+                  </div>
+                  <p className="team-name">{m.name}</p>
+                  {m.title && <p className="team-role">{m.title}</p>}
+                  {m.bio && <p className="team-bio">{m.bio}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Testimonials ─── */
+    function Stars({ n = 5 }) {
+      return <div className="stars" aria-label={`${n} out of 5 stars`}>{'★'.repeat(n)}{'☆'.repeat(5-n)}</div>;
+    }
+
+    function Testimonials({ config }) {
+      return (
+        <section className="section reviews" id="reviews">
+          <div className="wrap">
+            <p className="label">Client love</p>
+            <h2 className="title">What people are saying</h2>
+            <div className="reviews-grid">
+              {config.testimonials.map((r, i) => (
+                <div key={i} className="review-card">
+                  <Stars n={r.rating ?? 5} />
+                  <p className="review-text">"{r.text}"</p>
+                  <p className="review-author">— {r.author}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Gallery ─── */
+    function Gallery({ config }) {
+      return (
+        <section className="section gallery" id="gallery">
+          <div className="wrap">
+            <p className="label">Our work</p>
+            <h2 className="title">Fresh out of the chair</h2>
+            <p className="subtitle">A look at some recent results. Follow us on Instagram for more.</p>
+            <div className="gallery-grid">
+              {config.gallery_urls.map((url, i) => (
+                <div key={i} className="gal-item">
+                  <div className="gal-item-inner">
+                    <img src={url} alt={`Salon work ${i+1}`} loading="lazy" />
+                  </div>
+                </div>
+              ))}
+            </div>
+            {config.instagram_handle && (
+              <p style={{marginTop:'1.75rem',fontSize:'.875rem',color:'var(--cm)'}}>
+                Follow{' '}
+                <a href={`https://instagram.com/${config.instagram_handle.replace('@','')}`}
+                   target="_blank" rel="noreferrer"
+                   style={{color:'var(--ca)',fontWeight:600}}>
+                  @{config.instagram_handle.replace('@','')}
+                </a>
+                {' '}on Instagram for daily inspiration.
+              </p>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Booking CTA ─── */
+    function BookingCTA({ config }) {
+      return (
+        <section className="cta-section" id="book">
+          <div className="wrap">
+            <h2>Ready for your next look?</h2>
+            <p>Book online in minutes, or give us a call. We'd love to have you in the chair.</p>
+            <div className="cta-actions">
+              <a href={config.booking_url} className="btn btn-light">Book Your Appointment</a>
+              {config.phone && (
+                <a href={`tel:${config.phone.replace(/\D/g,'')}`} className="cta-phone">
+                  or call {config.phone}
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Footer ─── */
+    function Footer({ config }) {
+      const year = new Date().getFullYear();
+      return (
+        <footer id="contact">
+          <div className="ft-inner">
+            <div>
+              <p className="ft-brand">{config.business_name}</p>
+              {config.tagline && <p className="ft-tagline">{config.tagline}</p>}
+              <div className="ft-social">
+                {config.instagram_handle && (
+                  <a href={`https://instagram.com/${config.instagram_handle.replace('@','')}`} target="_blank" rel="noreferrer">Instagram</a>
+                )}
+              </div>
+            </div>
+            <div className="ft-col">
+              <h4>Visit Us</h4>
+              <address>
+                {config.address.split(',').map((l,i) => <span key={i}>{l.trim()}<br/></span>)}
+                {config.phone && <a href={`tel:${config.phone.replace(/\D/g,'')}`}>{config.phone}</a>}
+                {config.email && <><br/><a href={`mailto:${config.email}`}>{config.email}</a></>}
+              </address>
+            </div>
+            <div className="ft-col">
+              <h4>Hours</h4>
+              <p className="hrs">{config.hours}</p>
+            </div>
+          </div>
+          <div className="ft-bottom">
+            <span>© {year} {config.business_name}. All rights reserved.</span>
+            <span>St. George, UT</span>
+          </div>
+        </footer>
+      );
+    }
+
+    /* ─── App ─── */
+    function App() {
+      return (
+        <>
+          <Header config={config} />
+          <main>
+            <Hero config={config} />
+            <ValueProps config={config} />
+            <Services config={config} />
+            <Team config={config} />
+            <Testimonials config={config} />
+            <Gallery config={config} />
+            <BookingCTA config={config} />
+          </main>
+          <Footer config={config} />
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Salon Client Config",
+  "allOf": [{ "$ref": "../_base/client.schema.json" }],
+  "properties": {
+    "vertical": { "const": "salon" },
+    "booking_url": { "type": "string", "format": "uri" },
+    "instagram_handle": { "type": "string" },
+    "facebook_url": { "type": "string", "format": "uri" },
+    "team": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "title": { "type": "string" },
+          "bio": { "type": "string" },
+          "photo_url": { "type": "string", "format": "uri" },
+          "booking_url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "testimonials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["author", "text"],
+        "properties": {
+          "author": { "type": "string" },
+          "text": { "type": "string" },
+          "rating": { "type": "integer", "minimum": 1, "maximum": 5 }
+        }
+      }
+    },
+    "value_props": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["title", "body"],
+        "properties": {
+          "title": { "type": "string" },
+          "body": { "type": "string" }
+        }
+      }
+    }
+  }
+}
